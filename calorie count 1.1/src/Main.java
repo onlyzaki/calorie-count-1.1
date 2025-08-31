@@ -127,7 +127,7 @@ public class Main {
                 calorie = TDEE + midValue;
 
                 //give the user the result
-                System.out.println("you should eat around : " + calorie + " calories so you can " + goal + " weight!");
+                System.out.printf("you should eat around : %04.0f calories so you can %s weight!\n",calorie,goal);
                 System.out.print("Thank you for using zaki's program!\nDo you want to retry y/n: ");
                 retry = scanner.next().trim();
                 if(retry.equalsIgnoreCase("n")){
@@ -141,7 +141,7 @@ public class Main {
                 TDEE = BMR * activity;
                 calorie = TDEE + midValue;
 
-                System.out.println("you should eat around : " + calorie + " calories so you can " + goal + " weight!");
+                System.out.printf("you should eat around : %04.0f calories so you can %s weight!\n",calorie,goal);
                 System.out.print("Thank you for using zaki's program!\nDo you want to retry y/n: ");
                 retry = scanner.next().trim();
                 if(retry.equalsIgnoreCase("n")){
