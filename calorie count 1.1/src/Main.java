@@ -113,19 +113,20 @@ public class Main {
             //get user's gender to count BMR:
             System.out.print("are you Male/female: ");
             gender = scanner.next().trim();
-            gender = gender.replaceAll("[^a-zA-Z]", "");
+            gender = gender.replaceAll("[^a-zA-Z]", "").toLowerCase();
 
             // var to avoid repetition:
             calc = 10 * weight + 6.25 * height - 5 * age;
 
             // use if for two possibilities male/female while ignoring case:
-            if (gender.equalsIgnoreCase("male")) {
-                //Make all the calc's but declaring them outside if statement for cleaner code:
-                BMR = calc + 5;
-                valid = result(TDEE,BMR,activity,calorie,midValue,retry,valid,goal, scanner);
-            } else if (gender.equalsIgnoreCase("female")) {
-                BMR = calc - 161;
-                valid = result(TDEE,BMR,activity,calorie,midValue,retry,valid,goal, scanner);
+            switch (gender){
+                case "male" ->{
+                    BMR = calc + 5;
+                    valid = result(TDEE,BMR,activity,calorie,midValue,retry,valid,goal, scanner);
+                }case "female" ->{
+                    BMR = calc - 161;
+                    valid = result(TDEE,BMR,activity,calorie,midValue,retry,valid,goal, scanner);
+                }
             }
             scanner.nextLine();
         }
