@@ -16,16 +16,16 @@ public class Main {
         String gender;
         double calc;
         double BMR;
-        double TDEE;
+        double TDEE = 0;
         int level;
         int midValue;
         double activity;
-        double calorie;
+        double calorie = 0;
         String goal;
         String error = "Invalid input, try again";
         //this is so the program repeats its self:
         boolean valid = false;
-        String retry;
+        String retry = "";
 
         //create a new Scanner to get user input:
         Scanner scanner = new Scanner(System.in);
@@ -120,31 +120,25 @@ public class Main {
 
             // use if for two possibilities male/female while ignoring case:
             if (gender.equalsIgnoreCase("male")) {
-
                 //Make all the calc's but declaring them outside if statement for cleaner code:
                 BMR = calc + 5;
-                TDEE = BMR * activity;
-                calorie = TDEE + midValue;
-
-                //give the user the result
-                System.out.printf("you should eat around : %04.0f calories so you can %s weight!\n",calorie,goal);
-                System.out.print("Thank you for using zaki's program!\nDo you want to retry y/n: ");
-                retry = scanner.next().trim();
-                valid = retry.equalsIgnoreCase("n");
+                valid = result(TDEE,BMR,activity,calorie,midValue,retry,valid,goal, scanner);
             } else if (gender.equalsIgnoreCase("female")) {
-
                 BMR = calc - 161;
-                TDEE = BMR * activity;
-                calorie = TDEE + midValue;
-
-                System.out.printf("you should eat around : %04.0f calories so you can %s weight!\n",calorie,goal);
-                System.out.print("Thank you for using zaki's program!\nDo you want to retry y/n: ");
-                retry = scanner.next().trim();
-                valid = retry.equalsIgnoreCase("n");
+                valid = result(TDEE,BMR,activity,calorie,midValue,retry,valid,goal, scanner);
             }
             scanner.nextLine();
         }
         while (!valid);
         scanner.close();
+    }
+    static boolean result(double TDEE, double BMR, double activity, double calorie, int midValue, String retry, boolean valid, String goal, Scanner scanner){
+        TDEE = BMR * activity;
+        calorie = TDEE + midValue;
+
+        System.out.printf("you should eat around : %04.0f calories so you can %s weight!\n",calorie,goal);
+        System.out.print("Thank you for using zaki's program!\nDo you want to retry y/n: ");
+        retry = scanner.next().trim();
+        return retry.equalsIgnoreCase("n");
     }
 }
